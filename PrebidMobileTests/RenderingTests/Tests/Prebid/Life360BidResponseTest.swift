@@ -19,13 +19,21 @@ import XCTest
 
 class Life360BidResponseTest: XCTestCase {
 
+    private let arityCrid = "102078_2179:580781357666894108"
+
     // MARK: - Helpers
 
     /// Creates a Life360BidResponse with a single Life360 bid at the given price and size.
-    private func makeLife360BidResponse(price: Double, width: Int, height: Int) -> Life360BidResponse {
+    private func makeLife360BidResponse(
+        price: Double,
+        width: Int,
+        height: Int,
+        crid: String? = nil
+    ) -> Life360BidResponse {
         let rawBid = ORTBBid<ORTBBidExt>(bidID: "test-bid-id", impid: "test-imp-id", price: NSNumber(value: price))
         rawBid.w = NSNumber(value: width)
         rawBid.h = NSNumber(value: height)
+        rawBid.crid = crid
 
         let rawBidResponse = RawBidResponse(requestID: "test-request-id")
         rawBidResponse.seatbid = [.init(bid: [rawBid])]
@@ -139,6 +147,40 @@ class Life360BidResponseTest: XCTestCase {
         let prebid = try XCTUnwrap(ext["prebid"] as? [String: Any])
         let targeting = try XCTUnwrap(prebid["targeting"] as? [String: Any])
         XCTAssertEqual(targeting["hb_bidder"] as? String, "nativo")
+    }
+
+    // MARK: - Demand partner (hb_bidder)
+
+    /// An Arity bid is reported as the `arity` bidder, in the targeting GAM gets and in the serialized bid
+    /// AppHarbr reads. The per-bidder `_nativo` keys keep their names and values.
+    func testArityBid_isReportedAsTheArityBidder() throws {
+        let response = makeLife360BidResponse(price: 2.0, width: 320, height: 50, crid: arityCrid)
+
+        XCTAssertEqual(response.targetingInfo?["hb_bidder"], "arity")
+        XCTAssertEqual(response.targetingInfo?["hb_bidder_nativo"], "nativo")
+        XCTAssertEqual(response.targetingInfo?["hb_pb_nativo"], "2.00")
+
+        let jsonDictionary = try XCTUnwrap(response.winningBid?.bid.jsonDictionary)
+        let ext = try XCTUnwrap(jsonDictionary["ext"] as? [String: Any])
+        let prebid = try XCTUnwrap(ext["prebid"] as? [String: Any])
+        let targeting = try XCTUnwrap(prebid["targeting"] as? [String: Any])
+        XCTAssertEqual(targeting["hb_bidder"] as? String, "arity")
+    }
+
+    func testOtherDemand_staysTheNativoBidder() {
+        for crid in ["1011_74_18571859", "0-691935", ""] {
+            let response = makeLife360BidResponse(price: 2.0, width: 320, height: 50, crid: crid)
+
+            XCTAssertEqual(response.targetingInfo?["hb_bidder"], "nativo", crid)
+        }
+    }
+
+    func testDspId_isTheNumericPrefixBeforeTheFirstUnderscore() {
+        XCTAssertEqual(Bid.life360DspId(fromCrid: arityCrid), "102078")
+        XCTAssertEqual(Bid.life360DspId(fromCrid: "102078_a_b"), "102078")
+        for crid in [nil, "", "0-691935", "102078", "_2179", "102078_", "abc_2179"] {
+            XCTAssertNil(Bid.life360DspId(fromCrid: crid), crid ?? "nil")
+        }
     }
 
     // MARK: - Winning bid selection

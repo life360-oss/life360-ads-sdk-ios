@@ -38,7 +38,10 @@ public class Life360BidResponse: BidResponse {
             let sizeString = "\(Int(size.width))x\(Int(size.height))"
             targeting["hb_size"] = sizeString
             targeting["hb_size_nativo"] = sizeString
-            targeting["hb_bidder"] = "nativo"
+            // A known demand partner (for example Arity) is reported as its own bidder, so GAM and AppHarbr
+            // can tell it apart. GAM line items target hb_pb and hb_size, not hb_bidder. The per-bidder
+            // `_nativo` keys keep their names either way.
+            targeting["hb_bidder"] = winningBid.life360DemandPartner ?? "nativo"
             targeting["hb_bidder_nativo"] = "nativo"
             let priceString = String(format: "%.2f", winningBid.price)
             targeting["hb_pb"] = priceString
