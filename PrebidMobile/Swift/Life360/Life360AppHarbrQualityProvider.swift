@@ -158,7 +158,10 @@ internal extension BannerView {
 
     /// The winning bid's targeting keys worth attributing a block to — currently the bidder.
     @objc func currentWinningBidCustomTargeting() -> [String: Any] {
-        guard let hbBidder = adLoadFlowController?.bidResponse?.winningBid?.targetingInfo?["hb_bidder"] else {
+        let bidResponse = adLoadFlowController?.bidResponse
+        // A `Life360Bid` carries no targeting of its own; a Life360 exchange win's targeting is on the response.
+        guard let hbBidder = bidResponse?.winningBid?.targetingInfo?["hb_bidder"]
+                ?? bidResponse?.targetingInfo?["hb_bidder"] else {
             Log.debug("no hb_bidder in the winning bid's targeting")
             return [:]
         }

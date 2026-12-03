@@ -171,6 +171,34 @@ class Life360AppHarbrQualityProviderTest: XCTestCase {
         XCTAssertEqual(targeting["hb_pb"] as? String, "1.50")
     }
 
+    /// A Life360 exchange win's targeting lives on the response, not the `Life360Bid`, so the bidder has to
+    /// be read from there.
+    func testWinningBid_reportsTheLife360ExchangeBidderAsCustomTargeting() throws {
+        let arity = makeBannerView(
+            bidResponse: Life360BidFabricator.makeLife360BidResponse(
+                price: 1.5,
+                width: 320,
+                height: 50,
+                crid: "102078_2179:580781357666894108"
+            ),
+            adServerWinner: .life360
+        )
+        let other = makeBannerView(
+            bidResponse: Life360BidFabricator.makeLife360BidResponse(price: 1.5, width: 320, height: 50, crid: "0-691935"),
+            adServerWinner: .life360
+        )
+
+        let arityProperties = try XCTUnwrap(
+            Life360AppHarbrQualityProvider.shared.winningBid(for: "unit", adFormat: .banner, mediationObject: arity)
+        )
+        let otherProperties = try XCTUnwrap(
+            Life360AppHarbrQualityProvider.shared.winningBid(for: "unit", adFormat: .banner, mediationObject: other)
+        )
+
+        XCTAssertEqual(arityProperties.customTargeting?["hb_bidder"] as? String, "arity")
+        XCTAssertEqual(otherProperties.customTargeting?["hb_bidder"] as? String, "nativo")
+    }
+
     func testAdNetworkVersion_reportsTheSDKVersion() {
         XCTAssertEqual(Life360AppHarbrQualityProvider.shared.adNetworkVersion, Life360Ads.shared.version)
     }
