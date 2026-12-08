@@ -802,6 +802,7 @@
 		FAF92DCBEB9306DE062B08B9 /* ORTBRegs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB891002AE52343932C140A /* ORTBRegs.swift */; };
 		FD22C7AED90FB92F3FE45EF0 /* VastCreativeAbstract.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD74809D9B7CB0A60315543E /* VastCreativeAbstract.swift */; };
 		FDC2FDF2C1018D2D033A591B /* BidAdTypeExtention.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A51286FB5526C0F52FF4556 /* BidAdTypeExtention.swift */; };
+		96FF80E21238C7B85E34B8F4 /* Life360DemandPartner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D0156B91509CA9A06BD7F5 /* Life360DemandPartner.swift */; };
 		FF782EE0AAC84719ACB73880 /* Life360ViewExposureChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F0C740153342D5BFCB35E8 /* Life360ViewExposureChecker.swift */; };
 		FFCE7D8C6F7169C555C60A5E /* InternalUserConsentDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20DA26A93B47D46056A9D579 /* InternalUserConsentDataManager.swift */; };
 /* End PBXBuildFile section */
@@ -1111,6 +1112,7 @@
 		5A46A9672E99C640006780B1 /* CustomModelObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomModelObject.swift; sourceTree = "<group>"; };
 		5A46A9692E99C9BC006780B1 /* TestCustomModelObjects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestCustomModelObjects.swift; sourceTree = "<group>"; };
 		5A51286FB5526C0F52FF4556 /* BidAdTypeExtention.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BidAdTypeExtention.swift; sourceTree = "<group>"; };
+		E0D0156B91509CA9A06BD7F5 /* Life360DemandPartner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Life360DemandPartner.swift; sourceTree = "<group>"; };
 		5A51D94A2DB985DD00DD450F /* PrebidMobileDisplayViewProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrebidMobileDisplayViewProtocol.swift; sourceTree = "<group>"; };
 		5A51D94C2DB986CC00DD450F /* AdLoaderProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdLoaderProtocol.swift; sourceTree = "<group>"; };
 		5A51D94E2DB987EE00DD450F /* AdLoaderFlowDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdLoaderFlowDelegate.swift; sourceTree = "<group>"; };
@@ -1703,6 +1705,7 @@
 				A5C91F12900F4186B630C9E6 /* AdServerType.swift */,
 				5DC1298B0000000000000002 /* Life360BannerViewDelegate.swift */,
 				5A51286FB5526C0F52FF4556 /* BidAdTypeExtention.swift */,
+				E0D0156B91509CA9A06BD7F5 /* Life360DemandPartner.swift */,
 				3AED93332FD34398007E2C44 /* Life360Utils.swift */,
 				8072D808734190CA58F817EE /* Life360BidRequester.swift */,
 				E48A2B7D4C0840DBE326BD93 /* Life360ParameterBuilder.swift */,
@@ -4173,6 +4176,7 @@
 				740B55EEE9AF5F2C6DA05ACE /* AdServerType.swift in Sources */,
 				5DC1298B0000000000000001 /* Life360BannerViewDelegate.swift in Sources */,
 				FDC2FDF2C1018D2D033A591B /* BidAdTypeExtention.swift in Sources */,
+				96FF80E21238C7B85E34B8F4 /* Life360DemandPartner.swift in Sources */,
 				978A82F58FD9C612F99D1C0B /* Life360GAMUtils.swift in Sources */,
 				5AA8F4152DB26445008A7702 /* BidRequesterProtocol.swift in Sources */,
 				92C85D6427A979F20080BAC5 /* NativeLink.swift in Sources */,
