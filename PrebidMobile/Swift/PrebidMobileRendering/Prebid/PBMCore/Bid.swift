@@ -144,9 +144,10 @@ public class Bid: NSObject {
     init(bid: ORTBBid<ORTBBidExt>) {
         self.bid = bid
         let macrosHelper = ORTBMacrosHelper(bidPrice: bid.price ?? 0.0)
-        burl = macrosHelper.replaceMacros(in: bid.burl)
+        // Life360: encode the macros the SDK leaves in tracking URLs, or the connection drops them.
+        burl = Life360Utils.encodingInvalidURLCharacters(in: macrosHelper.replaceMacros(in: bid.burl))
         adm = macrosHelper.replaceMacros(in: bid.adm)
-        nurl = macrosHelper.replaceMacros(in: bid.nurl)
+        nurl = Life360Utils.encodingInvalidURLCharacters(in: macrosHelper.replaceMacros(in: bid.nurl))
     }
 }
 
