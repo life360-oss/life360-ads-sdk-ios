@@ -61,7 +61,45 @@ enum Life360Utils {
         }
     }
 
+    /// Makes a bid's tracking URL (`nurl`, `burl`) one that `PrebidServerConnection` will send.
+    ///
+    /// The SDK fills in only `${AUCTION_PRICE}`. Bidders also put other OpenRTB macros in these URLs,
+    /// such as MobileFuse's `${AUCTION_MIN_TO_WIN}`, and `PrebidServerConnection` drops a URL that has
+    /// characters a URL may not contain (`{`, `}`, `[`, `]`, a space), logging
+    /// `URL creation failed for string:`. On iOS 17 and later it parses with
+    /// `encodingInvalidCharacters: false`; before iOS 17, `URL(string:)` rejects them too.
+    ///
+    /// A URL that already parses is returned unchanged. Otherwise the characters that are not
+    /// allowed are percent-encoded, and so is a `%` that does not start an escape, so a bidder
+    /// receives the macro text as it was written. Android sends these URLs with the macro left in,
+    /// and bidders accept them there. A URL that still does not parse is returned unchanged.
+    static func encodingInvalidURLCharacters(in urlString: String?) -> String? {
+        guard let urlString, URL.urlWithoutEncoding(from: urlString) == nil else {
+            return urlString
+        }
+
+        let percentsEscaped = urlString.replacingOccurrences(
+            of: "%(?![0-9A-Fa-f]{2})",
+            with: "%25",
+            options: .regularExpression
+        )
+        guard let encoded = percentsEscaped.addingPercentEncoding(withAllowedCharacters: allowedURLCharacters),
+              URL.urlWithoutEncoding(from: encoded) != nil else {
+            Log.warn("Tracking URL could not be made valid, it will not be sent: \(urlString)")
+            return urlString
+        }
+
+        Log.info("Percent-encoded invalid characters in tracking URL: \(urlString)")
+        return encoded
+    }
+
     // MARK: - Private
+
+    /// RFC 3986's unreserved and reserved characters, without `[` and `]` (allowed only around an
+    /// IPv6 host), plus `%` so existing escapes stay as they are.
+    private static let allowedURLCharacters = CharacterSet(
+        charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~:/?#@!$&'()*+,;=%"
+    )
 
     /// Private anchor class used solely to resolve the SDK's framework bundle via `Bundle(for:)`.
     /// This avoids coupling `Life360Utils` to any other SDK type.
